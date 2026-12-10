@@ -1,0 +1,8 @@
+node_modules
+dist
+.env
+.env.local
+.netlify
+data/events.db
+data/events-test-30.json
+*.log
