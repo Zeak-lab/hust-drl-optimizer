@@ -1,5 +1,7 @@
 # HUST ĐRL Optimizer (Kỳ 2026-1)
 
+**Live Demo:** https://hust-drl-optimizer-2026.netlify.app
+
 Công cụ tối ưu hóa Điểm Rèn Luyện cho sinh viên Đại học Bách khoa Hà Nội (HUST) dựa trên khung tiêu chí kỳ **2026-1** (5 nhóm · 13 mục con · 58 tiêu chí · thang 100 điểm) từ `ctsv.hust.edu.vn`.
 
 ## Tính năng chính
