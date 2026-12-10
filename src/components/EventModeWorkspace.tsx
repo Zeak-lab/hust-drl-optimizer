@@ -382,12 +382,19 @@ export function EventModeWorkspace({
         </button>
 
         <div className="result-top-meta">
+          <div className="tick-color-legend">
+            <span className="tick-legend-item">
+              <span className="tick-legend-dot is-event" />
+              Đạt từ sự kiện
+            </span>
+            <span className="tick-legend-item">
+              <span className="tick-legend-dot is-manual" />
+              Tick tay / Dự kiến đạt
+            </span>
+          </div>
           {result.isExactOptimal && (
             <span className="rank-badge excellent">Ghép cặp tối ưu tuyệt đối</span>
           )}
-          <span className="panel-subtitle">
-            Tick trực tiếp vào bất kỳ tiêu chí nào để tự đánh dấu đạt (VD: GPA, chứng chỉ).
-          </span>
         </div>
       </div>
 
@@ -522,6 +529,7 @@ export function EventModeWorkspace({
                             const isScored = earned > 0;
                             const assigned = assignmentByCriterion.get(crit.id);
                             const isDirect = directCheckedIds.has(crit.id);
+                            const isManualTick = isScored && !assigned;
 
                             const huntableGain = isScored
                               ? 0
@@ -531,11 +539,23 @@ export function EventModeWorkspace({
                             return (
                               <div
                                 key={crit.id}
-                                className={`tc-crit-card ${isScored ? 'is-achieved' : 'is-pending'}`}
+                                className={`tc-crit-card ${
+                                  assigned
+                                    ? 'is-achieved'
+                                    : isManualTick
+                                      ? 'is-manual-achieved'
+                                      : 'is-pending'
+                                }`}
                               >
                                 <button
                                   type="button"
-                                  className={`tc-crit-check ${isScored ? 'checked' : ''}`}
+                                  className={`tc-crit-check ${
+                                    assigned
+                                      ? 'checked'
+                                      : isManualTick
+                                        ? 'checked-manual'
+                                        : ''
+                                  }`}
                                   onClick={() => {
                                     if (assigned) {
                                       onToggleEvent(assigned.event.id);
@@ -547,8 +567,8 @@ export function EventModeWorkspace({
                                     assigned
                                       ? 'Bỏ chọn sự kiện đang gắn vào mục này'
                                       : isDirect
-                                        ? 'Bỏ tick đạt trực tiếp'
-                                        : 'Tick đánh dấu đạt trực tiếp'
+                                        ? 'Bỏ tick dự kiến đạt'
+                                        : 'Tick đánh dấu dự kiến đạt / nhập tay'
                                   }
                                   aria-pressed={isScored}
                                 >
@@ -610,13 +630,21 @@ export function EventModeWorkspace({
                                 </div>
 
                                 <div className="tc-crit-right">
-                                  {isScored ? (
+                                  {assigned ? (
                                     <span className="tc-status-achieved">
                                       <Check size={14} />
-                                      {assigned
-                                        ? `Đạt +${earned}đ (SK #${assigned.event.id})`
-                                        : `Đã tick đạt (+${earned}đ)`}
+                                      Đạt +{earned}đ (SK #{assigned.event.id})
                                     </span>
+                                  ) : isManualTick ? (
+                                    <button
+                                      type="button"
+                                      className="tc-status-manual"
+                                      onClick={() => onToggleDirectCriterion(crit.id)}
+                                      title="Bấm để bỏ tick tay"
+                                    >
+                                      <Check size={14} />
+                                      Dự kiến đạt (+{earned}đ)
+                                    </button>
                                   ) : huntableGain > 0 ? (
                                     <button
                                       type="button"

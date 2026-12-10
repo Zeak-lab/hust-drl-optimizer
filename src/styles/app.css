@@ -2092,6 +2092,11 @@
   border-color: #9ad8b6;
 }
 
+.tc-crit-card.is-manual-achieved {
+  background: #eff6ff;
+  border-color: #93c5fd;
+}
+
 .tc-crit-card.is-pending:hover {
   border-color: var(--border-strong);
   background: #fcfbf8;
@@ -2111,12 +2116,17 @@
 }
 
 .tc-crit-check:hover {
-  border-color: var(--ok);
+  border-color: #2563eb;
 }
 
 .tc-crit-check.checked {
   background: var(--ok);
   border-color: var(--ok);
+}
+
+.tc-crit-check.checked-manual {
+  background: #2563eb;
+  border-color: #2563eb;
 }
 
 .tc-crit-content {
@@ -2244,6 +2254,58 @@
   font-size: 0.8rem;
   font-weight: 600;
   white-space: nowrap;
+}
+
+.tc-status-manual {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 13px;
+  border-radius: 7px;
+  border: none;
+  background: #2563eb;
+  color: #fff;
+  font-size: 0.8rem;
+  font-weight: 600;
+  white-space: nowrap;
+  transition: background-color var(--t-fast) var(--ease);
+}
+
+.tc-status-manual:hover {
+  background: #1d4ed8;
+}
+
+.tick-color-legend {
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  padding: 5px 12px;
+  border-radius: 999px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  font-size: 0.78rem;
+  color: var(--ink-secondary);
+}
+
+.tick-legend-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-weight: 500;
+}
+
+.tick-legend-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 999px;
+}
+
+.tick-legend-dot.is-event {
+  background: var(--ok);
+}
+
+.tick-legend-dot.is-manual {
+  background: #2563eb;
 }
 
 .tc-status-hunt {
