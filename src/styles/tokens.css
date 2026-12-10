@@ -1,0 +1,94 @@
+:root {
+  /* Editorial Academic Surface Palette */
+  --bg: #faf9f6;
+  --surface: #ffffff;
+  --surface-subtle: #f4f1eb;
+  --surface-muted: #ece7df;
+
+  /* Ink */
+  --ink: #161614;
+  --ink-secondary: #56534d;
+  --ink-tertiary: #7d7970;
+
+  /* Borders */
+  --border: #e5e0d8;
+  --border-strong: #cfc8bc;
+
+  /* Single Primary Accent — HUST Crimson */
+  --accent: #b31b2c;
+  --accent-hover: #961423;
+  --accent-soft: #f9eced;
+  --accent-border: #ebccd0;
+
+  /* Semantic Status (used sparingly) */
+  --ok: #1b7a4a;
+  --ok-soft: #ebf6f0;
+  --ok-border: #c5e6d4;
+  --warn: #a35c00;
+  --warn-soft: #fdf4e7;
+  --warn-border: #f0d7b1;
+
+  /* Typography — Single unified Vietnamese font family */
+  --font-sans: 'Be Vietnam Pro', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-serif: 'Be Vietnam Pro', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-mono: 'Be Vietnam Pro', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+
+  /* Spacing & Layout */
+  --container-max: 1240px;
+  --gutter: clamp(16px, 3vw, 32px);
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 14px;
+
+  /* Motion */
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --t-fast: 150ms;
+  --t-med: 240ms;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  font-size: 16px;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+body {
+  margin: 0;
+  background-color: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  line-height: 1.55;
+}
+
+button,
+input,
+select {
+  font-family: inherit;
+  color: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+.mono {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  border: 0;
+}
